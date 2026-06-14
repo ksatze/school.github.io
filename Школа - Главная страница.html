@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>МКОУ "Основная общеобразовательная школа" с. Вязовна</title>
+    <style>
+        /* ----- RESET & GLOBAL ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Montserrat', sans-serif;
+            background-color: #f9fafb;
+            color: #1e293b;
+            line-height: 1.5;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ----- TYPOGRAPHY ----- */
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: #0f3b5f;
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            margin: 1.5rem 0 1rem;
+            color: #1e4a76;
+            border-left: 5px solid #ff9902;
+            padding-left: 1rem;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+
+        /* ----- BUTTONS & LINKS ----- */
+        .btn {
+            display: inline-block;
+            background-color: #ff9902;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: #e07d00;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid #ff9902;
+            color: #ff9902;
+        }
+
+        .btn-outline:hover {
+            background-color: #ff9902;
+            color: white;
+        }
+
+        /* ----- HEADER ----- */
+        .site-header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .logo img {
+            height: 70px;
+            width: auto;
+        }
+
+        .school-info {
+            flex: 1;
+        }
+
+        .school-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #0f3b5f;
+            line-height: 1.3;
+        }
+
+        .school-location {
+            color: #4b5563;
+            font-size: 0.9rem;
+        }
+
+        /* ----- NAVIGATION ----- */
+        .main-nav {
+            background-color: #1e4a76;
+            padding: 0.75rem 0;
+        }
+
+        .nav-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            list-style: none;
+            justify-content: center;
+        }
+
+        .nav-list a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.2s;
+        }
+
+        .nav-list a:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+
+        /* ----- HERO / BANNER ----- */
+        .hero-banner {
+            background: linear-gradient(135deg, #2d73bc, #38bafe);
+            border-radius: 24px;
+            padding: 2rem;
+            margin: 2rem 0;
+            color: white;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        /* ----- CARDS & GRIDS ----- */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+        }
+
+        .fact-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #ff9902;
+            line-height: 1;
+        }
+
+        .staff-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .staff-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            text-align: center;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+        }
+
+        .staff-photo {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            background: #e2e8f0;
+        }
+
+        .staff-info {
+            padding: 1rem;
+        }
+
+        .staff-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .staff-post {
+            font-size: 0.85rem;
+            color: #4b5563;
+            margin-top: 0.25rem;
+        }
+
+        /* ----- CONTACT & INFO BLOCKS ----- */
+        .contact-line {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            background: #eef2ff;
+            padding: 1rem;
+            border-radius: 16px;
+            margin: 1rem 0;
+        }
+
+        .footer {
+            background-color: #0f2b3d;
+            color: #cbd5e1;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .footer a {
+            color: #ffb347;
+            text-decoration: none;
+        }
+
+        .qr-code {
+            max-width: 180px;
+            margin: 1rem auto;
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1rem;
+            }
+            h1 {
+                font-size: 1.6rem;
+            }
+            h2 {
+                font-size: 1.4rem;
+            }
+            .nav-list {
+                gap: 1rem;
+                justify-content: flex-start;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container header-inner">
+        <div class="logo">
+            <img src="./Школа - Главная страница_files/9a4a05ee513367f71bc5b4c397633696.png" alt="Логотип школы">
+        </div>
+        <div class="school-info">
+            <div class="school-name">Муниципальное казенное общеобразовательное учреждение "Основная общеобразовательная школа" с.Вязовна</div>
+            <div class="school-location">с. Вязовна, Калужская область</div>
+        </div>
+        <a href="#blind-support" class="btn btn-outline" style="font-size:0.9rem;">👁 Версия для слабовидящих</a>
+    </div>
+</header>
+
+<nav class="main-nav">
+    <div class="container">
+        <ul class="nav-list">
+            <li><a href="Школа - Главная страница.html">Главная</a></li>
+            <li><a href="Сведения об образовательной организации.html">Сведения об образовательной организации</a></li>
+            <li><a href="О школе.html">О школе</a></li>
+            <li><a href="Расписание.html">Расписание</a></li>
+            <li><a href="Услуги и сервисы.html">Услуги и сервисы</a></li>
+            <li><a href="Новости.html">Новости</a></li>
+            <li><a href="Мероприятия.html">Мероприятия</a></li>
+            <li><a href="Контакты.html">Контакты</a></li>
+            <li><a href="https://shkolavyazovna-r40.gosweb.gosuslugi.ru/voprosy-i-otvety/">Вопросы и ответы</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main class="container">
+    
+    <!-- Главный блок -->
+    <div class="hero-banner">
+        <div class="hero-title">МКОУ "Основная общеобразовательная школа" с. Вязовна</div>
+        <p style="margin-top: 0.5rem;">Добро пожаловать на официальный сайт школы!</p>
+    </div>
+
+    <!-- Режим работы -->
+    <section>
+        <h2>Режим работы школы</h2>
+        <div class="card" style="background: #eef2ff;">
+            <p>📅 <strong>Ежедневно:</strong> с 8:00 до 16:00</p>
+            <p>🚫 <strong>Суббота, Воскресенье:</strong> выходной</p>
+        </div>
+    </section>
+
+    <!-- О школе + факты -->
+    <section>
+        <h2>О школе</h2>
+        <div class="cards-grid">
+            <div class="card">
+                <img src="./Школа - Главная страница_files/1000028733.jpg" alt="Фасад школы" style="width:100%; border-radius: 16px; margin-bottom: 1rem;">
+                <p>Муниципальное казенное образовательное учреждение «Основная общеобразовательная школа» с. Вязовна действует с января 1999 года. Расположена на территории СП «Село Утешево». Здание кирпичное, рассчитано на 126 учащихся.</p>
+            </div>
+            <div class="card">
+                <div class="fact-number">🏆 3</div>
+                <p>Призёра Всероссийской олимпиады за последние 3 года</p>
+                <div class="fact-number" style="margin-top:1rem;">📘 2</div>
+                <p>Учителя высшей категории</p>
+                <div class="fact-number" style="margin-top:1rem;">📚 1098</div>
+                <p>Экземпляров книг в библиотеке (из них 796 учебников)</p>
+            </div>
+            <div class="card">
+                <h3>Поступление выпускников 2025</h3>
+                <p>Выпускники поступили в:</p>
+                <ul style="margin-left: 1.2rem;">
+                    <li>ГБПОУ КО "Калужский кадетский многопрофильный техникум им. А.Т Карпова"</li>
+                    <li>ГАПОУ КО "Калужский колледж экономики и технологий"</li>
+                    <li>ГБПОУ КО "ККМТ им. А.Т. Карпова"</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Правила приема 2026 -->
+    <section>
+        <h2>Правила приема в 1 класс в 2026 году</h2>
+        <div class="card">
+            <p><strong>📅 Приемная кампания стартует 1 апреля 2026 года в 08:00.</strong></p>
+            <p>Для детей, проживающих на закрепленной территории, и льготных категорий — до 30 июня. Для остальных — с 6 июля до заполнения мест.</p>
+            <p><strong>Количество мест:</strong> 15.</p>
+            <p>📌 Подать заявление можно через портал <a href="https://www.gosuslugi.ru" target="_blank">Госуслуги</a> или <a href="https://edu.admoblkaluga.ru" target="_blank">портал образовательных услуг Калужской области</a>.</p>
+            <p>🌍 Иностранные граждане проходят обязательное тестирование по русскому языку (<a href="https://fipi.ru/inostr-exam/inostr-exam-deti" target="_blank">демоверсии на сайте ФИПИ</a>).</p>
+           <a href="Правила приема, перевода, отчисления.html" class="btn" style="margin-top: 1rem; display: inline-block;">Подробнее о приёме</a>
+        </div>
+    </section>
+
+    <!-- QR код прокуратуры -->
+    <section>
+        <h2>QR‑код прокуратуры</h2>
+        <div style="text-align: center;">
+            <img class="qr-code" src="./Школа - Главная страница_files/2026_04_17_12_25_16.png" alt="QR код прокуратуры">
+        </div>
+    </section>
+
+    <!-- Руководство. Директор -->
+    <section>
+        <h2>Руководство</h2>
+        <div class="cards-grid">
+            <div class="card" style="text-align: center;">
+                <img src="./Школа - Главная страница_files/Andreeva_Natal_ya_Anatol_evna.png" alt="Директор" style="width: 180px; border-radius: 50%; margin-bottom: 1rem;">
+                <h3>Андреева Наталья Анатольевна</h3>
+                <p>Директор школы, высшая квалификационная категория</p>
+                <p>📞 <strong>+7 (960) 522 02 64</strong></p>
+                <p>✉️ <a href="mailto:andre-n72@mail.ru">andre-n72@mail.ru</a></p>
+                <p>🕒 Часы приёма: Пн–пт 09:00–16:00</p>
+                <a href="директор.html" class="btn btn-outline" style="margin-top:0.5rem;">Страница директора</a>
+            </div>
+            <div class="card">
+                <h3>Обращение директора</h3>
+                <p>Здравствуйте, дорогие друзья! Наша цель – качественное образование, чтобы каждый ученик смог реализовать себя в учебе и жизни. В школе трудится талантливый, ответственный коллектив. Мы всегда рады сотрудничеству!</p>
+                <p><em>С уважением, Андреева Наталья Анатольевна.</em></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Педагогический состав (основные учителя) -->
+    <section>
+        <h2>Педагогический состав</h2>
+        <div class="staff-grid">
+            <div class="staff-card">
+                <img class="staff-photo" src="Пахомова Евгения Витальевна_files/5e63271b75f185e06af6911d6b907d03.png" alt="Пахомова Е.В.">
+                <div class="staff-info">
+                    <div class="staff-name">Пахомова Евгения Витальевна</div>
+                    <div class="staff-post">Заместитель директора по УВР, учитель истории и обществознания (высшая категория)</div>
+                    <a href="Пахомова Евгения Витальевна.html">Подробнее →</a>
+                </div>
+            </div>
+            <div class="staff-card">
+                <img class="staff-photo" src="./Школа - Главная страница_files/Karpova_Valentina_Nikolaevna.png" alt="Карпова В.Н.">
+                <div class="staff-info">
+                    <div class="staff-name">Карпова Валентина Николаевна</div>
+                    <div class="staff-post">Учитель биологии, химии</div>
+                    <a href="https://shkolavyazovna-r40.gosweb.gosuslugi.ru/persony/sotrudniki-177_26.html" style="font-size:0.8rem;">Подробнее →</a>
+                </div>
+            </div>
+            <div class="staff-card">
+                <img class="staff-photo" src="./Школа - Главная страница_files/Kostikova_Natal_ya_Anatol_evna.png" alt="Костикова Н.А.">
+                <div class="staff-info">
+                    <div class="staff-name">Костикова Наталья Анатольевна</div>
+                    <div class="staff-post">Учитель начальных классов</div>
+                    <a href="https://shkolavyazovna-r40.gosweb.gosuslugi.ru/persony/sotrudniki-177_27.html" style="font-size:0.8rem;">Подробнее →</a>
+                </div>
+            </div>
+            <div class="staff-card">
+                <img class="staff-photo" src="./Школа - Главная страница_files/Ochel_dieva_El_vira_Shavketovna.png" alt="Очельдиева Э.Ш.">
+                <div class="staff-info">
+                    <div class="staff-name">Очельдиева Эльвира Шавкетовна</div>
+                    <div class="staff-post">Учитель английского языка (первая категория)</div>
+                    <a href="https://shkolavyazovna-r40.gosweb.gosuslugi.ru/persony/sotrudniki-177_28.html" style="font-size:0.8rem;">Подробнее →</a>
+                </div>
+            </div>
+            <div class="staff-card">
+                <img class="staff-photo" src="./Школа - Главная страница_files/Piunov_Alexey_Viktorovich.png" alt="Пиунов А.В.">
+                <div class="staff-info">
+                    <div class="staff-name">Пиунов Алексей Викторович</div>
+                    <div class="staff-post">Учитель физической культуры, ОБЗР (первая категория)</div>
+                    <a href="https://shkolavyazovna-r40.gosweb.gosuslugi.ru/persony/sotrudniki-177_29.html" style="font-size:0.8rem;">Подробнее →</a>
+                </div>
+            </div>
+            <div class="staff-card">
+                <img class="staff-photo" src="./Школа - Главная страница_files/Taranova_Tat_yana_Viktorovna.png" alt="Таранова Т.В.">
+                <div class="staff-info">
+                    <div class="staff-name">Таранова Татьяна Викторовна</div>
+                    <div class="staff-post">Учитель начальных классов</div>
+                    <a href="https://shkolavyazovna-r40.gosweb.gosuslugi.ru/persony/sotrudniki-177_30.html" style="font-size:0.8rem;">Подробнее →</a>
+                </div>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 0.5rem;"><a href="https://shkolavyazovna-r40.gosweb.gosuslugi.ru/nasha-shkola/nash-kollektiv/">→ Весь педагогический состав</a></p>
+    </section>
+
+    <!-- Организация питания -->
+    <section>
+        <h2>Организация питания</h2>
+        <div class="cards-grid">
+            <div class="card">
+                <img src="./Школа - Главная страница_files/IMG20211015101459.jpg" alt="Столовая" style="width:100%; border-radius: 16px;">
+                <p style="margin-top: 0.8rem;">Школьная столовая оснащена современным оборудованием, работает пищеблок, ведётся контроль качества выдачи готовой пищи.</p>
+                <a href="Столовая.html"btn" style="margin-top: 0.5rem;">Подробнее о питании</a>
+            </div>
+            <div class="card">
+                <img src="./Школа - Главная страница_files/IMG_7164.JPG" alt="Библиотека" style="width:100%; border-radius: 16px;">
+                <p style="margin-top: 0.8rem;">Библиотека с читальным залом, подключением к локальной сети. Общий фонд — 1098 экземпляров.</p>
+                <a href="https://shkolavyazovna-r40.gosweb.gosuslugi.ru/svedeniya-ob-obrazovatelnoy-organizatsii/materialno-tehnicheskoe-obespechenie-dostupnaya-sreda/biblioteka/" class="btn">Подробнее о библиотеке</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Мероприятия -->
+    <section>
+        <h2>Ближайшие мероприятия</h2>
+        <div class="cards-grid">
+            <div class="card"><strong>23 апреля, 14:00</strong><br>Мероприятия по антитеррору<br><a href="https://shkolavyazovna-r40.gosweb.gosuslugi.ru/roditelyam-i-uchenikam/meropriyatiya/meropriyatiya-po-antiterroru.html">Подробнее →</a></div>
+            <div class="card"><strong>22 апреля, 14:00</strong><br>Благоустройство территории памятника<br><a href="https://shkolavyazovna-r40.gosweb.gosuslugi.ru/roditelyam-i-uchenikam/meropriyatiya/blagoustroysto-territorii-pamyatnika.html">Подробнее →</a></div>
+            <div class="card"><strong>22 апреля, 13:00</strong><br>День Земли<br><a href="https://shkolavyazovna-r40.gosweb.gosuslugi.ru/roditelyam-i-uchenikam/meropriyatiya/den-zemli.html">Подробнее →</a></div>
+        </div>
+        <a href="https://shkolavyazovna-r40.gosweb.gosuslugi.ru/roditelyam-i-uchenikam/meropriyatiya/" class="btn">Все мероприятия</a>
+    </section>
+
+    <!-- Контакты, обратная связь -->
+    <section>
+        <h2>Контакты и обратная связь</h2>
+        <div class="contact-line">
+            <span>📞 <strong>Телефон:</strong> +7 (960) 522-02-64</span>
+            <span>✉️ <strong>E-mail:</strong> Viazovna2017@yandex.ru</span>
+            <span>🏫 <strong>Адрес:</strong> с. Вязовна, Калужская область</span>
+        </div>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <a href="https://shkolavyazovna-r40.gosweb.gosuslugi.ru/obratnaya-svyaz/" class="btn">Написать о проблеме</a>
+            <a href="https://shkolavyazovna-r40.gosweb.gosuslugi.ru/voprosy-i-otvety/" class="btn btn-outline">Вопросы и ответы</a>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem;">
+            <div>
+                <h4>МКОУ "Основная общеобразовательная школа" с. Вязовна</h4>
+                <p>© 2025 Все права защищены</p>
+                <p><a href="https://shkolavyazovna-r40.gosweb.gosuslugi.ru/policy/">Политика конфиденциальности</a></p>
+            </div>
+            <div>
+                <p>📞 Директор: +7 (960) 522-02-64</p>
+                <p>✉️ Viazovna2017@yandex.ru</p>
+            </div>
+            <div>
+                <p>Режим работы: пн–пт 8:00 – 16:00</p>
+                <p>Сб, Вс — выходной</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Модальное окно для слабовидящих (упрощённо) -->
+<div id="blind-support" style="display: none;">Версия для слабовидящих – настройки шрифта и контраста</div>
+<!-- Версия для слабовидящих (панель управления) -->
+<style>
+    /* Панель управления */
+    .vision-panel {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background: #333;
+        color: white;
+        padding: 12px 20px;
+        z-index: 10000;
+        display: none;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+        font-family: system-ui, sans-serif;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+    .vision-panel button {
+        background: #555;
+        border: none;
+        color: white;
+        padding: 8px 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: 0.2s;
+    }
+    .vision-panel button:hover {
+        background: #777;
+    }
+    .vision-panel .close-btn {
+        background: #ff9902;
+    }
+    .vision-panel .close-btn:hover {
+        background: #e07d00;
+    }
+
+    /* Классы для настройки отображения */
+    body.vision-mode {
+        line-height: 1.5 !important;
+    }
+    body.vision-font-large {
+        font-size: 20px !important;
+    }
+    body.vision-font-xlarge {
+        font-size: 24px !important;
+    }
+    body.vision-font-xxlarge {
+        font-size: 28px !important;
+    }
+    body.vision-spacing-wide {
+        letter-spacing: 2px !important;
+    }
+    body.vision-spacing-wider {
+        letter-spacing: 4px !important;
+    }
+    body.vision-line-spacing {
+        line-height: 1.8 !important;
+    }
+    body.vision-line-spacing-large {
+        line-height: 2.2 !important;
+    }
+    body.vision-theme-inverse {
+        background-color: #000 !important;
+        color: #fff !important;
+    }
+    body.vision-theme-inverse * {
+        color: #fff !important;
+        background-color: transparent !important;
+        border-color: #fff !important;
+    }
+    body.vision-theme-blue {
+        background-color: #e0f0ff !important;
+        color: #1a3a5c !important;
+    }
+    body.vision-theme-blue * {
+        color: #1a3a5c !important;
+        background-color: transparent !important;
+        border-color: #1a3a5c !important;
+    }
+    body.vision-no-images img:not(.logo img) {
+        display: none !important;
+    }
+</style>
+
+<div id="visionPanel" class="vision-panel">
+    <button onclick="visionSetFont('normal')">Шрифт А (нормальный)</button>
+    <button onclick="visionSetFont('large')">Шрифт А (крупный)</button>
+    <button onclick="visionSetFont('xlarge')">Шрифт А (очень крупный)</button>
+    <button onclick="visionSetSpacing('normal')">Интервал букв: обычный</button>
+    <button onclick="visionSetSpacing('wide')">Интервал букв: широкий</button>
+    <button onclick="visionSetTheme('default')">Стандартная тема</button>
+    <button onclick="visionSetTheme('inverse')">Инверсия</button>
+    <button onclick="visionSetTheme('blue')">Синяя тема</button>
+    <button onclick="visionToggleImages()">Выключить/включить изображения</button>
+    <button onclick="visionSetLineHeight('normal')">Межстрочный: обычный</button>
+    <button onclick="visionSetLineHeight('large')">Межстрочный: увеличенный</button>
+    <button class="close-btn" onclick="visionReset()">Сбросить настройки</button>
+</div>
+
+<script>
+    // Сохранение настроек в localStorage
+    let visionSettings = {
+        fontSize: localStorage.getItem('vision_fontSize') || 'normal',
+        letterSpacing: localStorage.getItem('vision_letterSpacing') || 'normal',
+        theme: localStorage.getItem('vision_theme') || 'default',
+        imagesEnabled: localStorage.getItem('vision_imagesEnabled') !== 'disabled',
+        lineHeight: localStorage.getItem('vision_lineHeight') || 'normal'
+    };
+
+    function visionApplySettings() {
+        const body = document.body;
+        // Убираем все классы
+        body.classList.remove('vision-font-large', 'vision-font-xlarge', 'vision-font-xxlarge');
+        body.classList.remove('vision-spacing-wide', 'vision-spacing-wider');
+        body.classList.remove('vision-theme-inverse', 'vision-theme-blue');
+        body.classList.remove('vision-no-images');
+        body.classList.remove('vision-line-spacing', 'vision-line-spacing-large');
+        
+        // Применяем размер шрифта
+        if (visionSettings.fontSize === 'large') body.classList.add('vision-font-large');
+        else if (visionSettings.fontSize === 'xlarge') body.classList.add('vision-font-xlarge');
+        else if (visionSettings.fontSize === 'xxlarge') body.classList.add('vision-font-xxlarge');
+        
+        // Межбуквенный интервал
+        if (visionSettings.letterSpacing === 'wide') body.classList.add('vision-spacing-wide');
+        else if (visionSettings.letterSpacing === 'wider') body.classList.add('vision-spacing-wider');
+        
+        // Тема
+        if (visionSettings.theme === 'inverse') body.classList.add('vision-theme-inverse');
+        else if (visionSettings.theme === 'blue') body.classList.add('vision-theme-blue');
+        
+        // Изображения
+        if (!visionSettings.imagesEnabled) body.classList.add('vision-no-images');
+        
+        // Межстрочный интервал
+        if (visionSettings.lineHeight === 'large') body.classList.add('vision-line-spacing');
+        else if (visionSettings.lineHeight === 'xlarge') body.classList.add('vision-line-spacing-large');
+    }
+    
+    function visionSetFont(size) {
+        visionSettings.fontSize = size;
+        localStorage.setItem('vision_fontSize', size);
+        visionApplySettings();
+    }
+    
+    function visionSetSpacing(spacing) {
+        visionSettings.letterSpacing = spacing;
+        localStorage.setItem('vision_letterSpacing', spacing);
+        visionApplySettings();
+    }
+    
+    function visionSetTheme(theme) {
+        visionSettings.theme = theme;
+        localStorage.setItem('vision_theme', theme);
+        visionApplySettings();
+    }
+    
+    function visionToggleImages() {
+        visionSettings.imagesEnabled = !visionSettings.imagesEnabled;
+        localStorage.setItem('vision_imagesEnabled', visionSettings.imagesEnabled ? 'enabled' : 'disabled');
+        visionApplySettings();
+    }
+    
+    function visionSetLineHeight(height) {
+        visionSettings.lineHeight = height;
+        localStorage.setItem('vision_lineHeight', height);
+        visionApplySettings();
+    }
+    
+    function visionReset() {
+        visionSettings = {
+            fontSize: 'normal',
+            letterSpacing: 'normal',
+            theme: 'default',
+            imagesEnabled: true,
+            lineHeight: 'normal'
+        };
+        localStorage.setItem('vision_fontSize', 'normal');
+        localStorage.setItem('vision_letterSpacing', 'normal');
+        localStorage.setItem('vision_theme', 'default');
+        localStorage.setItem('vision_imagesEnabled', 'enabled');
+        localStorage.setItem('vision_lineHeight', 'normal');
+        visionApplySettings();
+        document.getElementById('visionPanel').style.display = 'none';
+    }
+    
+    function visionTogglePanel() {
+        const panel = document.getElementById('visionPanel');
+        if (panel.style.display === 'none' || panel.style.display === '') {
+            panel.style.display = 'flex';
+            visionApplySettings();
+        } else {
+            panel.style.display = 'none';
+        }
+    }
+    
+    // Применяем сохранённые настройки при загрузке страницы
+    document.addEventListener('DOMContentLoaded', function() {
+        visionApplySettings();
+        // Привязываем кнопку (если есть)
+        const blindBtn = document.querySelector('.btn-outline');
+        if (blindBtn && blindBtn.textContent.includes('Версия для слабовидящих')) {
+            blindBtn.onclick = function(e) {
+                e.preventDefault();
+                visionTogglePanel();
+            };
+        }
+    });
+</script>
+</body>
+</html>
